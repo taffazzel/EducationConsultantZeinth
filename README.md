@@ -13,7 +13,7 @@ cp .env.example .env
 python app.py
 ```
 
-Open `http://127.0.0.1:5001`.
+Open `http://127.0.0.1:5003`.
 
 ## Run locally on Windows
 
@@ -37,7 +37,7 @@ copy .env.example .env
 python app.py
 ```
 
-Then open `http://127.0.0.1:5001` in your browser.
+Then open `http://127.0.0.1:5003` in your browser.
 
 Notes:
 
