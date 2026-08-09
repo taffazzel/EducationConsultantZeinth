@@ -13,15 +13,47 @@ cp .env.example .env
 python app.py
 ```
 
-Open `http://127.0.0.1:5000`.
+Open `http://127.0.0.1:5001`.
+
+## Run locally on Windows
+
+**PowerShell:**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env
+python app.py
+```
+
+**Command Prompt (cmd.exe):**
+
+```cmd
+python -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+copy .env.example .env
+python app.py
+```
+
+Then open `http://127.0.0.1:5001` in your browser.
+
+Notes:
+
+- Requires [Python 3.10+](https://www.python.org/downloads/windows/) installed and on your `PATH` (check with `python --version`). During install, tick "Add python.exe to PATH".
+- If PowerShell blocks the activation script with an execution-policy error, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` in that same window, then activate again.
+- To stop the server, press `Ctrl+C` in the terminal.
+- To come back later, you only need `.venv\Scripts\Activate.ps1` (or `activate.bat`) followed by `python app.py` — no need to reinstall dependencies.
 
 ## Add the supplied images
 
 Place these files in `static/images/`:
 
-- `homepage-1.jpg` — homepage hero image
 - `homepage-Countries_we_work.webp` — optional destination image (the current design uses clean flag cards and does not require it)
 - `dharmendra-singh.jpg` — founder portrait
+
+The homepage hero no longer uses an image (`homepage-1.jpg`) — it's a text-and-stats layout instead.
 
 The layout includes polished fallbacks, so it still runs before the images are added.
 
