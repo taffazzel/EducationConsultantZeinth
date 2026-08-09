@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Study in {{ country.name }}{% endblock %}{% block content %}
+<section class="page-hero country-head"><span class="huge-flag">{{ country.flag }}</span><span class="eyebrow">Study destination</span><h1>{{ country.name }}</h1><p>Explore a starting selection of universities we can support you with.</p></section><section class="university-list">{% for university in country.universities %}<article><span>{{ '%02d'|format(loop.index) }}</span><h2>{{ university }}</h2><a href="{{ url_for('book') }}">Discuss this university →</a></article>{% endfor %}</section><p class="disclaimer">University partnerships and available courses may change. Contact us for current options and entry requirements.</p>
+{% endblock %}
