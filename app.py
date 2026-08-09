@@ -33,6 +33,7 @@ COUNTRIES = [
     {"slug": "us", "name": "United States", "flag": "🇺🇸", "universities": ["Arizona State University", "Northeastern University", "Purdue University", "University of South Florida", "University at Buffalo"]},
     {"slug": "russia", "name": "Russia", "flag": "🇷🇺", "universities": ["Lomonosov Moscow State University", "HSE University", "Saint Petersburg State University", "Kazan Federal University", "RUDN University"]},
     {"slug": "new-zealand", "name": "New Zealand", "flag": "🇳🇿", "universities": ["University of Auckland", "University of Otago", "Victoria University of Wellington", "University of Canterbury", "Massey University"]},
+    {"slug": "australia", "name": "Australia", "flag": "🇦🇺", "universities": ["Griffith University", "Deakin University", "University of Wollongong", "Curtin University", "RMIT University"]},
 ]
 
 
