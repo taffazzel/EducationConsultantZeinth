@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Zenith Overseas Consultancy
 
 A professional multi-page Flask website for Zenith Overseas Consultancy, with consultant-specific booking calendars, a student registration form, a contact enquiry form, SQLite storage, double-booking protection, and optional email confirmations.
@@ -13,7 +12,7 @@ cp .env.example .env
 python app.py
 ```
 
-Open `http://127.0.0.1:5003`.
+Open `http://127.0.0.1:5004`.
 
 ## Run locally on Windows
 
@@ -37,7 +36,7 @@ copy .env.example .env
 python app.py
 ```
 
-Then open `http://127.0.0.1:5003` in your browser.
+Then open `http://127.0.0.1:5004` in your browser.
 
 Notes:
 
@@ -70,6 +69,3 @@ gunicorn --bind 127.0.0.1:8000 app:app
 ```
 
 Set a strong `SECRET_KEY`, protect the `.env` file, configure HTTPS, and back up `instance/bookings.db`. For larger usage, move bookings to PostgreSQL.
-=======
-# EducationConsultantZeinth
->>>>>>> 6ed05b30a0eb7a2c2006f8bc351b015a05d43850
