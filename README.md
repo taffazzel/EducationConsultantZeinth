@@ -1,11 +1,10 @@
-# Study in West Education Consultancy
+# Zenith Overseas Consultancy
 
-A professional multi-page Flask website with consultant-specific booking calendars, SQLite booking storage, double-booking protection, and optional email confirmations.
+A professional multi-page Flask website for Zenith Overseas Consultancy, with consultant-specific booking calendars, a student registration form, a contact enquiry form, SQLite storage, double-booking protection, and optional email confirmations.
 
 ## Run locally on macOS
 
 ```bash
-cd flask_app
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -46,16 +45,16 @@ Notes:
 - To stop the server, press `Ctrl+C` in the terminal.
 - To come back later, you only need `.venv\Scripts\Activate.ps1` (or `activate.bat`) followed by `python app.py` — no need to reinstall dependencies.
 
-## Add the supplied images
+## Images
 
-Place these files in `static/images/`:
+These files live in `static/images/`:
 
-- `homepage-Countries_we_work.webp` — optional destination image (the current design uses clean flag cards and does not require it)
-- `dharmendra-singh.jpg` — founder portrait
+- `zenith-logo.png` — brand logo, used in the header and footer
+- `khaleel-founder.jpeg` — founder portrait, used on the About page
+- `homepage-Countries_we_work.webp` — global network image on the homepage
+- `homepage-1.jpg` — image on the "Why Zenith?" page
 
-The homepage hero no longer uses an image (`homepage-1.jpg`) — it's a text-and-stats layout instead.
-
-The layout includes polished fallbacks, so it still runs before the images are added.
+The layout includes polished fallbacks, so it still runs if any image is missing.
 
 ## Email confirmation
 

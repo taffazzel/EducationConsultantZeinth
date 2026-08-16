@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block title %}Register | {{ business_name }}{% endblock %}{% block content %}
+<section class="page-hero"><span class="eyebrow">Register your interest</span><h1>Let's start planning<br>your study abroad journey.</h1><p>Tell us a little about your plans and a Zenith consultant will reach out to guide you through the next steps.</p></section>
+<section class="enquiry">
+  <div class="enquiry-card">
+    <h2>Student registration</h2>
+    <p>Fields marked * are required. You'll receive a confirmation email once you submit.</p>
+    {% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+    <form method="post" class="form-grid">
+      <label>Full name *<input name="name" required autocomplete="name"></label>
+      <label>Email address *<input type="email" name="email" required autocomplete="email"></label>
+      <label>Subject you're interested in *<input name="subject_interested" placeholder="e.g. Computer Science" required></label>
+      <label>Country you'd like to study in *
+        <select name="country_interested" required>
+          <option value="" disabled selected>Choose a country</option>
+          {% for item in countries %}<option value="{{ item.name }}">{{ item.flag }} {{ item.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="full">Highest qualification *
+        <select name="qualification" required>
+          <option value="" disabled selected>Choose your qualification</option>
+          {% for q in qualifications %}<option value="{{ q }}">{{ q }}</option>{% endfor %}
+        </select>
+      </label>
+      <div class="full"><button class="btn" type="submit">Register Now →</button></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

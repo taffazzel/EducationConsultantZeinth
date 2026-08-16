@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block title %}Why Zenith? | {{ business_name }}{% endblock %}{% block content %}
+<section class="page-hero"><span class="eyebrow">Why Zenith?</span><h1>Because your future<br>deserves the summit.</h1><p>🌟 {{ business_name }} exists for one reason: to turn a big, uncertain dream into a clear, confident plan — and to stay with you at every step until you land.</p></section>
+
+<section class="global-band"><div class="global-photo"><img src="{{ url_for('static', filename='images/homepage-1.jpg') }}" alt="Student ready to begin their study abroad journey" onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')"></div><div class="global-copy"><span class="eyebrow">🌍 A name built on trust</span><h2>Zenith means the highest point — that's what we aim for in every application.</h2><p>Two offices, one team. With counsellors in London and Chennai, {{ business_name }} combines on-the-ground UK expertise with deep roots in the communities we serve — so you always have someone who understands both where you're going and where you're starting from.</p><div class="global-stats"><div><strong>8</strong><span>Study destinations</span></div><div><strong>50+</strong><span>Partner universities</span></div><div><strong>1,000+</strong><span>Students guided</span></div><div><strong>95%</strong><span>Visa success rate</span></div></div></div></section>
+
+<section class="pillars"><div class="section-heading"><div><span class="eyebrow">✨ What sets us apart</span><h2>Six reasons students choose Zenith.</h2></div><p>Real guidance from people who have made this journey themselves.</p></div>
+<div class="pillar-grid">
+<div class="pillar-card"><span class="ico">🌍</span><h3>Truly global reach</h3><p>Offices across the UK and India, plus admissions relationships spanning eight study destinations worldwide.</p></div>
+<div class="pillar-card"><span class="ico">🎓</span><h3>Certified consultants</h3><p>Every counsellor is trained, experienced and genuinely invested in getting your outcome right.</p></div>
+<div class="pillar-card"><span class="ico">🤝</span><h3>Personalised guidance</h3><p>No generic checklists — advice shaped around your goals, grades, budget and ambitions.</p></div>
+<div class="pillar-card"><span class="ico">💰</span><h3>Scholarship expertise</h3><p>We actively search out funding and scholarship opportunities that make studying abroad more affordable.</p></div>
+<div class="pillar-card"><span class="ico">🛂</span><h3>Proven visa success</h3><p>A 95% visa approval rate, built on meticulous, honest and complete documentation.</p></div>
+<div class="pillar-card"><span class="ico">🧭</span><h3>End-to-end support</h3><p>From your first consultation to your first day on campus, we stay with you the whole way.</p></div>
+</div></section>
+
+<section class="quote-band"><blockquote>"Every great journey starts with the right guide. At Zenith, we walk that journey with you — every form, every deadline, every decision."</blockquote><cite>— The Zenith Overseas Consultancy Team</cite></section>
+
+<section class="consult-cta"><div><span class="eyebrow light">Ready to reach your zenith?</span><h2>Let's plan your journey.</h2><p>Book a one-hour consultation, or register your interest and we'll reach out to you first.</p></div><a class="btn btn-light" href="{{ url_for('register') }}">Register Interest <span>→</span></a></section>
+{% endblock %}

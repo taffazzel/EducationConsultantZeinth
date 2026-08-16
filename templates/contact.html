@@ -1,3 +1,24 @@
-{% extends 'base.html' %}{% block title %}Contact Us{% endblock %}{% block content %}
-<section class="page-hero"><span class="eyebrow">Contact us</span><h1>Let’s talk about<br>where you want to go.</h1><p>Reach out to our team or book a dedicated consultation.</p></section><section class="contact-grid"><article><span class="contact-icon">⌖</span><h2>Visit us</h2><p>15, Charnwood Road<br>Northampton<br>NN17 1SX</p></article><article><span class="contact-icon">@</span><h2>Email us</h2><p><a href="mailto:tafaz_hossain@yahoo.com">tafaz_hossain@yahoo.com</a></p></article><article><span class="contact-icon">☎</span><h2>Call us</h2><p><a href="tel:+447388331687">07388 331687</a></p></article></section><section class="consult-cta compact"><div><h2>Prefer a dedicated conversation?</h2><p>Reserve a one-hour session with a consultant.</p></div><a class="btn btn-light" href="{{ url_for('book') }}">Book Consultation →</a></section>
+{% extends 'base.html' %}{% block title %}Contact Us | {{ business_name }}{% endblock %}{% block content %}
+<section class="page-hero"><span class="eyebrow">Contact us</span><h1>Let’s talk about<br>where you want to go.</h1><p>Reach out to our team or book a dedicated consultation.</p></section>
+<section class="contact-grid">
+  <article><span class="contact-icon">⌖</span><h2>{{ offices[0].name }}</h2><p>{% for line in offices[0].lines %}{{ line }}<br>{% endfor %}</p>{% if offices[0].phone %}<p class="office-phone"><a href="tel:{{ offices[0].phone_link }}">{{ offices[0].phone }}</a></p>{% endif %}</article>
+  <article><span class="contact-icon">⌖</span><h2>{{ offices[1].name }}</h2><p>{% for line in offices[1].lines %}{{ line }}<br>{% endfor %}</p></article>
+  <article><span class="contact-icon">@</span><h2>Email us</h2><p><a href="mailto:{{ business_email }}">{{ business_email }}</a></p><p>One inbox for every office — our team will route your message to the right consultant.</p></article>
+</section>
+<section class="enquiry">
+  <div class="enquiry-card">
+    <h2>Ask us a question</h2>
+    <p>Send us a message and a member of the {{ business_name }} team will get back to you with an answer.</p>
+    {% if submitted %}<p class="success-note">Thanks — your message has been sent. We'll be in touch shortly.</p>{% endif %}
+    {% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+    <form method="post" class="form-grid">
+      <label>Full name *<input name="name" required autocomplete="name"></label>
+      <label>Email address *<input type="email" name="email" required autocomplete="email"></label>
+      <label class="full">Subject *<input name="subject" required></label>
+      <label class="full">Your message *<textarea name="message" rows="5" required></textarea></label>
+      <div class="full"><button class="btn" type="submit">Send Message →</button></div>
+    </form>
+  </div>
+</section>
+<section class="consult-cta compact"><div><h2>Prefer a dedicated conversation?</h2><p>Reserve a one-hour session with a consultant.</p></div><a class="btn btn-light" href="{{ url_for('book') }}">Book Consultation →</a></section>
 {% endblock %}

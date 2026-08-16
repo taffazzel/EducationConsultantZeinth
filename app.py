@@ -20,11 +20,57 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "local-development-key-change-me")
 DB_PATH = BASE_DIR / "instance" / "bookings.db"
 
+BUSINESS_NAME = "Zenith Overseas Consultancy"
+BUSINESS_EMAIL = os.getenv("BUSINESS_EMAIL", "info@zenithoc.com")
+
+OFFICES = [
+    {
+        "name": "Corporate Office",
+        "lines": ["Wembley", "London", "United Kingdom"],
+        "phone": "+44 7778 063555",
+        "phone_link": "+447778063555",
+    },
+    {
+        "name": "India Office",
+        "lines": [
+            "Gokulam Building, Sabari Towers",
+            "W-110, 3rd Avenue, Anna Nagar",
+            "Chennai, Tamil Nadu 600040",
+        ],
+        "phone": "",
+        "phone_link": "",
+    },
+]
+
 CONSULTANTS = {
-    "dharmendra-singh": {"name": "Dharmendra Singh", "credentials": "MS, MTech", "role": "Founder & Certified Education Consultant", "initials": "DS"},
-    "garima-singh": {"name": "Garima Singh", "credentials": "MTech", "role": "Certified Education Consultant", "initials": "GS"},
-    "karan-singh": {"name": "Karan Singh", "credentials": "", "role": "Experienced Certified Education Consultant", "initials": "KS"},
-    "naved-ahmed": {"name": "Naved Ahmed", "credentials": "", "role": "Experienced Certified Education Consultant", "initials": "NA"},
+    "john": {
+        "name": "John",
+        "credentials": "MSc, PGCE",
+        "role": "Senior Education Consultant",
+        "initials": "JO",
+        "linkedin": "https://www.linkedin.com/in/john-zenithoc",
+    },
+    "alia": {
+        "name": "Alia",
+        "credentials": "MA",
+        "role": "Education Consultant",
+        "initials": "AL",
+        "linkedin": "https://www.linkedin.com/in/alia-zenithoc",
+    },
+    "karan": {
+        "name": "Karan",
+        "credentials": "MBA",
+        "role": "Education Consultant",
+        "initials": "KA",
+        "linkedin": "https://www.linkedin.com/in/karan-zenithoc",
+    },
+    "ahmed": {
+        "name": "Ahmed",
+        "credentials": "",
+        "role": "Education Consultant",
+        "initials": "AH",
+        "linkedin": "https://www.linkedin.com/in/ahmed-zenithoc",
+    },
 }
 
 COUNTRIES = [
@@ -34,7 +80,11 @@ COUNTRIES = [
     {"slug": "russia", "name": "Russia", "flag": "🇷🇺", "universities": ["Lomonosov Moscow State University", "HSE University", "Saint Petersburg State University", "Kazan Federal University", "RUDN University"]},
     {"slug": "new-zealand", "name": "New Zealand", "flag": "🇳🇿", "universities": ["University of Auckland", "University of Otago", "Victoria University of Wellington", "University of Canterbury", "Massey University"]},
     {"slug": "australia", "name": "Australia", "flag": "🇦🇺", "universities": ["Griffith University", "Deakin University", "University of Wollongong", "Curtin University", "RMIT University"]},
+    {"slug": "turkey", "name": "Turkey", "flag": "🇹🇷", "universities": ["Istanbul Technical University", "Bogazici University", "Middle East Technical University", "Koc University", "Sabanci University"]},
+    {"slug": "south-america", "name": "South America", "flag": "🌎", "universities": ["Universidad de Buenos Aires", "Universidade de São Paulo", "Pontificia Universidad Católica de Chile", "Universidad Nacional de Colombia", "Universidad de los Andes"]},
 ]
+
+QUALIFICATIONS = ["High School", "Diploma", "Bachelor's Degree", "Master's Degree", "Other"]
 
 
 def get_db():
@@ -60,39 +110,94 @@ def init_db():
                 UNIQUE(consultant_slug, booking_date, booking_time)
             )
         """)
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS enquiries (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                subject TEXT NOT NULL,
+                message TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+        """)
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS registrations (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                subject_interested TEXT NOT NULL,
+                country_interested TEXT NOT NULL,
+                qualification TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+        """)
 
 
-def send_confirmation(booking, consultant):
+def send_mail(to_address, subject, body):
     username = os.getenv("MAIL_USERNAME")
     password = os.getenv("MAIL_PASSWORD")
     if not username or not password:
         return False
     msg = EmailMessage()
-    msg["Subject"] = f"Consultation confirmed with {consultant['name']}"
+    msg["Subject"] = subject
     msg["From"] = os.getenv("MAIL_FROM", username)
-    msg["To"] = booking["client_email"]
-    msg.set_content(
-        f"Hello {booking['client_name']},\n\nYour one-hour consultation with {consultant['name']} is confirmed for "
-        f"{booking['booking_date']} at {booking['booking_time']} (UK time).\n\nStudy in West Education Consultancy"
-    )
+    msg["To"] = to_address
+    msg.set_content(body)
     with smtplib.SMTP(os.getenv("MAIL_HOST", "smtp.gmail.com"), int(os.getenv("MAIL_PORT", "587"))) as server:
         server.starttls()
         server.login(username, password)
         server.send_message(msg)
-    admin = os.getenv("BUSINESS_EMAIL")
-    if admin:
-        msg.replace_header("To", admin)
-        msg.replace_header("Subject", f"New consultation booking: {booking['client_name']}")
-        with smtplib.SMTP(os.getenv("MAIL_HOST", "smtp.gmail.com"), int(os.getenv("MAIL_PORT", "587"))) as server:
-            server.starttls()
-            server.login(username, password)
-            server.send_message(msg)
     return True
+
+
+def send_confirmation(booking, consultant):
+    emailed = send_mail(
+        booking["client_email"],
+        f"Consultation confirmed with {consultant['name']}",
+        f"Hello {booking['client_name']},\n\nYour one-hour consultation with {consultant['name']} is confirmed for "
+        f"{booking['booking_date']} at {booking['booking_time']} (UK time).\n\n{BUSINESS_NAME}",
+    )
+    if emailed and BUSINESS_EMAIL:
+        send_mail(
+            BUSINESS_EMAIL,
+            f"New consultation booking: {booking['client_name']}",
+            f"{booking['client_name']} ({booking['client_email']}, {booking['client_phone'] or 'no phone given'}) "
+            f"booked {consultant['name']} for {booking['booking_date']} at {booking['booking_time']}.\n\n"
+            f"Notes: {booking['notes'] or 'none'}",
+        )
+    return emailed
+
+
+def send_registration_confirmation(registration):
+    emailed = send_mail(
+        registration["email"],
+        f"Thanks for registering with {BUSINESS_NAME}",
+        f"Hello {registration['name']},\n\nThank you for registering with {BUSINESS_NAME}. We've received your "
+        f"interest in studying {registration['subject_interested']} in {registration['country_interested']} "
+        f"({registration['qualification']}). One of our consultants will be in touch shortly to guide you through "
+        f"the next steps.\n\nWarm regards,\n{BUSINESS_NAME}",
+    )
+    if emailed and BUSINESS_EMAIL:
+        send_mail(
+            BUSINESS_EMAIL,
+            f"New student registration: {registration['name']}",
+            f"{registration['name']} ({registration['email']}) registered interest in "
+            f"{registration['subject_interested']} in {registration['country_interested']}, "
+            f"qualification: {registration['qualification']}.",
+        )
+    return emailed
 
 
 @app.context_processor
 def globals_for_templates():
-    return {"consultants": CONSULTANTS, "current_year": datetime.now().year}
+    return {
+        "consultants": CONSULTANTS,
+        "current_year": datetime.now().year,
+        "business_name": BUSINESS_NAME,
+        "business_email": BUSINESS_EMAIL,
+        "offices": OFFICES,
+        "countries_nav": COUNTRIES,
+    }
 
 
 @app.route("/")
@@ -105,19 +210,59 @@ def services():
     return render_template("services.html")
 
 
+@app.route("/why-zenith")
+def why_zenith():
+    return render_template("why_zenith.html")
+
+
 @app.route("/about")
 def about():
     return render_template("about.html")
 
 
-@app.route("/contact")
+@app.route("/contact", methods=["GET", "POST"])
 def contact():
-    return render_template("contact.html")
+    submitted = False
+    if request.method == "POST":
+        enquiry = {key: request.form.get(key, "").strip() for key in ["name", "email", "subject", "message"]}
+        if not enquiry["name"] or "@" not in enquiry["email"] or not enquiry["subject"] or not enquiry["message"]:
+            flash("Please complete all fields with a valid email address.", "error")
+        else:
+            with get_db() as db:
+                db.execute(
+                    "INSERT INTO enquiries (name, email, subject, message, created_at) VALUES (?, ?, ?, ?, ?)",
+                    (enquiry["name"], enquiry["email"], enquiry["subject"], enquiry["message"], datetime.now().isoformat()),
+                )
+            if BUSINESS_EMAIL:
+                send_mail(
+                    BUSINESS_EMAIL,
+                    f"New enquiry: {enquiry['subject']}",
+                    f"From: {enquiry['name']} ({enquiry['email']})\n\n{enquiry['message']}",
+                )
+            submitted = True
+    return render_template("contact.html", submitted=submitted)
 
 
 @app.route("/consultants")
 def consultant_list():
     return render_template("consultants.html")
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        registration = {key: request.form.get(key, "").strip() for key in ["name", "email", "subject_interested", "country_interested", "qualification"]}
+        if not all(registration.values()) or "@" not in registration["email"]:
+            flash("Please complete all fields with a valid email address.", "error")
+        else:
+            with get_db() as db:
+                db.execute(
+                    "INSERT INTO registrations (name, email, subject_interested, country_interested, qualification, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                    (registration["name"], registration["email"], registration["subject_interested"], registration["country_interested"], registration["qualification"], datetime.now().isoformat()),
+                )
+            emailed = send_registration_confirmation(registration)
+            return render_template("registration_confirmation.html", registration=registration, emailed=emailed)
+    return render_template("register.html", countries=COUNTRIES, qualifications=QUALIFICATIONS)
 
 
 @app.route("/countries/<slug>")
